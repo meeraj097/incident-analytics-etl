@@ -1,0 +1,9 @@
+services:
+  pipeline:
+    build: .
+    volumes:
+      - warehouse:/warehouse
+      - ./data:/app/data:ro
+    command: ["${INPUT_CSV:-data/incidents.csv}", "--db", "/warehouse/incidents.db"]
+volumes:
+  warehouse:
